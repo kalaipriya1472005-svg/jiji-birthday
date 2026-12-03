@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Jiji 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --peach: #F3C7AE;
+    --cream: #FFF7EF;
+    --brown: #96634F;
+    --dark: #694637;
+    --rose: #D99479;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+section {
+    padding: 75px 7%;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 95vh;
+    background:
+        radial-gradient(circle at 15% 20%, #F5D8C7, transparent 35%),
+        radial-gradient(circle at 85% 80%, #EBC0A7, transparent 35%),
+        #FFF7EF;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    position: relative;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    color: #A76D54;
+    margin: 18px 0;
+}
+
+.hero p {
+    max-width: 550px;
+    line-height: 1.9;
+}
+
+.hero-label {
+    letter-spacing: 5px;
+    font-size: 12px;
+    color: var(--rose);
+}
+
+.hero-heart {
+    font-size: 60px;
+    animation: heartbeat 2s infinite;
+}
+
+.start-button {
+    margin-top: 28px;
+    background: #C98268;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.start-button:hover {
+    transform: translateY(-5px);
+    background: #A76D54;
+}
+
+/* FLOATING STICKERS */
+
+.sticker {
+    position: absolute;
+    font-size: 48px;
+    filter: drop-shadow(3px 6px 5px #b77d6344);
+    animation: float 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.sticker.one {
+    top: 12%;
+    left: 9%;
+}
+
+.sticker.two {
+    top: 20%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.sticker.three {
+    bottom: 12%;
+    left: 12%;
+    animation-delay: 2s;
+}
+
+.sticker.four {
+    bottom: 15%;
+    right: 10%;
+    animation-delay: .5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: #A76D54;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: #A9826E;
+    font-size: 14px;
+}
+
+/* PHOTO GALLERY */
+
+.gallery-section {
+    background: #FFF9F3;
+    position: relative;
+}
+
+.gallery {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 35px 25px;
+}
+
+/* POLAROID FRAMES */
+
+.polaroid {
+    background: #FFFFFF;
+    padding: 10px 10px 17px;
+
+    box-shadow: 0 9px 22px #8D5C4822;
+
+    transition: .35s;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.polaroid:nth-child(4n+1) {
+    transform: rotate(-3deg);
+}
+
+.polaroid:nth-child(4n+2) {
+    transform: rotate(2deg);
+}
+
+.polaroid:nth-child(4n+3) {
+    transform: rotate(-1deg);
+}
+
+.polaroid:nth-child(4n) {
+    transform: rotate(3deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.04);
+    z-index: 2;
+    box-shadow: 0 15px 30px #8D5C4844;
+}
+
+/* IMPORTANT: COMPLETE PHOTO VISIBLE */
+
+.polaroid img {
+    width: 100%;
+    height: 230px;
+
+    object-fit: contain;
+    object-position: center;
+
+    display: block;
+
+    background: #F8EDE5;
+    border-radius: 3px;
+}
+
+.polaroid p {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    padding-top: 12px;
+    color: #96634F;
+}
+
+.tape {
+    position: absolute;
+    width: 65px;
+    height: 19px;
+
+    background: #F2C7A6AA;
+
+    top: -9px;
+    left: 50%;
+
+    transform: translateX(-50%) rotate(-5deg);
+    z-index: 1;
+}
+
+/* BIRTHDAY MESSAGE */
+
+.message-section {
+    background: #F8E6DA;
+    text-align: center;
+}
+
+.message-card {
+    max-width: 760px;
+    margin: auto;
+
+    background: #FFF9F3;
+    padding: 45px 30px;
+
+    border-radius: 8px;
+
+    box-shadow: 0 12px 35px #96634F1A;
+    position: relative;
+}
+
+.message-card h2 {
+    font-size: 2.3rem;
+    color: #A76D54;
+    margin-bottom: 25px;
+}
+
+.message-card p {
+    line-height: 2.1;
+    font-size: 15px;
+}
+
+.message-card .signature {
+    margin-top: 25px;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #C98268;
+}
+
+/* VIDEO SECTION */
+
+.video-section {
+    background: #FFF8F0;
+    text-align: center;
+}
+
+.video-container {
+    max-width: 850px;
+    margin: auto;
+
+    background: white;
+    padding: 15px;
+
+    border-radius: 16px;
+
+    box-shadow: 0 12px 35px #96634F22;
+}
+
+video {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    background: #241A16;
+}
+
+.video-caption {
+    margin-top: 18px;
+    color: #A76D54;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 20px;
+    background: #EBC4AD;
+    text-align: center;
+    color: #805440;
+}
+
+footer h2 {
+    margin-bottom: 12px;
+    font-size: 2rem;
+}
+
+footer p {
+    font-size: 13px;
+}
+
+/* TABLET */
+
+@media(max-width: 850px) {
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .polaroid img {
+        height: 210px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 550px) {
+    section {
+        padding: 55px 5%;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 15px;
+    }
+
+    .polaroid img {
+        height: 190px;
+    }
+
+    .polaroid {
+        padding: 8px 8px 14px;
+    }
+
+    .polaroid p {
+        font-size: 12px;
+    }
+
+    .sticker {
+        font-size: 34px;
+    }
+
+    .message-card {
+        padding: 30px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BIRTHDAY COVER -->
+
+<header class="hero">
+
+    <span class="sticker one">🎀</span>
+    <span class="sticker two">🧸</span>
+    <span class="sticker three">🌷</span>
+    <span class="sticker four">🎂</span>
+
+    <div class="hero-heart">🤍</div>
+
+    <p class="hero-label">
+        A DAY MADE FOR SOMEONE SPECIAL
+    </p>
+
+    <h1>
+        Happy Birthday,<br>
+        Jiji!
+    </h1>
+
+    <p>
+        Today is your day! A little celebration filled
+        with photographs, memories, smiles and lots of love.
+    </p>
+
+    <a href="#memories" class="start-button">
+        Explore Your Memories ↓
+    </a>
+
+</header>
+
+
+<!-- 20 PHOTO POLAROID GALLERY -->
+
+<section class="gallery-section" id="memories">
+
+    <div class="section-heading">
+
+        <h2>Little Moments, Big Memories 📸</h2>
+
+        <p>
+            Twenty little pieces of happiness,
+            collected in one place.
+        </p>
+
+    </div>
+
+    <div class="gallery" id="photoGallery"></div>
+
+</section>
+
+
+<!-- BIRTHDAY WISH -->
+
+<section class="message-section">
+
+    <div class="message-card">
+
+        <div style="font-size:45px;">💌</div>
+
+        <h2>A Letter for You</h2>
+
+        <p>
+            Dear Jiji,<br><br>
+
+            Happy Birthday to you! May this new year of your life
+            bring endless happiness, beautiful opportunities
+            and unforgettable moments.<br><br>
+
+            Keep smiling, keep shining and keep being the
+            wonderful person you are. May all your dreams
+            slowly turn into reality.<br><br>
+
+            I hope you always find reasons to laugh,
+            people who make you feel loved, and moments
+            that become your favourite memories.<br><br>
+
+            You deserve all the love and happiness in the world.
+            Have the most amazing birthday! 🤍
+        </p>
+
+        <div class="signature">
+            With lots of love ♡
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ONE VIDEO AT THE BOTTOM -->
+
+<section class="video-section">
+
+    <div class="section-heading">
+
+        <h2>One More Beautiful Memory 🎬</h2>
+
+        <p>
+            Because some moments deserve to be watched
+            again and again.
+        </p>
+
+    </div>
+
+    <div class="video-container">
+
+        <video controls playsinline preload="metadata">
+
+            <source src="photos/V1.mp4" type="video/mp4">
+
+            Your browser does not support video playback.
+
+        </video>
+
+        <p class="video-caption">
+            A little video, a lot of memories. 🤍
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>Once Again, Happy Birthday Jiji! 🎂</h2>
+
+    <p>
+        Made with love, memories and a little bit of magic. 🤍
+    </p>
+
+    <p style="margin-top:15px;">
+        ♡ Forever special ♡
+    </p>
+
+</footer>
+
+
+<!-- PHOTO GALLERY JAVASCRIPT -->
+
+<script>
+
+const photos = [
+    "P1.jpeg",
+    "P2.jpeg",
+    "P3.jpeg",
+    "P4.jpeg",
+    "P5.jpeg",
+    "P6.jpeg",
+    "P7.jpeg",
+    "P8.jpeg",
+    "P9.jpeg",
+    "P10.jpeg",
+    "P11.jpeg",
+    "P12.jpeg",
+    "P13.jpeg",
+    "P14.jpeg",
+    "P15.jpeg",
+    "P16.jpeg",
+    "P17.jpeg",
+    "P18.jpeg",
+    "P19.jpeg",
+    "P20.jpeg"
+];
+
+const captions = [
+    "A beautiful moment ♡",
+    "A little happiness 🌷",
+    "One to remember",
+    "Sweet memories 🤍",
+    "A special day",
+    "Always smiling",
+    "Little joys",
+    "Forever memories",
+    "A lovely moment",
+    "Pure happiness",
+    "A favourite memory",
+    "Keep shining ✨",
+    "So precious",
+    "Good times",
+    "A little magic",
+    "Unforgettable",
+    "Just because ♡",
+    "Beautiful memories",
+    "More smiles",
+    "Forever special"
+];
+
+const gallery = document.getElementById("photoGallery");
+
+photos.forEach((photo, index) => {
+
+    const card = document.createElement("div");
+    card.className = "polaroid";
+
+    const tape = document.createElement("div");
+    tape.className = "tape";
+
+    const img = document.createElement("img");
+
+    img.src = "photos/" + photo;
+    img.alt = "Birthday memory " + (index + 1);
+    img.loading = "lazy";
+
+    img.onerror = () => {
+        img.alt = "Please add " + photo + " to the photos folder";
+        img.style.visibility = "hidden";
+    };
+
+    const caption = document.createElement("p");
+    caption.textContent = captions[index];
+
+    card.appendChild(tape);
+    card.appendChild(img);
+    card.appendChild(caption);
+
+    gallery.appendChild(card);
+
+});
+
+</script>
+
+</body>
+</html>
