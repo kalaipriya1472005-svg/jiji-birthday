@@ -321,11 +321,12 @@ h1, h2 {
     box-shadow: 0 12px 35px #96634F22;
 }
 
-video {
+.video-container iframe {
     display: block;
     width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
     border-radius: 10px;
-    background: #241A16;
 }
 
 .video-caption {
@@ -507,13 +508,11 @@ footer p {
     </div>
 
     <div class="video-container">
-
-        <video controls playsinline preload="metadata">
-
-            <source src="photos/V1.mp4" type="video/mp4">
-
-            Your browser does not support video playback.
-
+<iframe
+    src="https://drive.google.com/file/d/1PU7-Kzn-5lBtTAwwWCbQuwu_VY3UPVwj/preview"
+    allow="autoplay; fullscreen"
+    allowfullscreen>
+</iframe>
         </video>
 
         <p class="video-caption">
